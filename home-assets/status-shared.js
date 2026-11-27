@@ -1,6 +1,5 @@
 // Shared by the homepage bar, the connect page and the admin preview.
-// Reads the live notice from the Aduna server (set in /admin > Status). If the server is off or does not answer, falls back to status.json,
-// the copy the server saves on this site whenever a notice is posted or cleared.
+// Reads status.json from this site first. If that can't be read, falls back to the live notice from the Aduna server (set in /admin > Status).
 // A notice looks like { down, message, backAt (ISO time or null) }.
 (function () {
   function when(iso) {
@@ -35,9 +34,10 @@
   }
 
   // Resolves to { down, text } or null. Rejects only if neither source could be read.
+  // status.json is read first so the message committed here wins over the server's notice.
   function load() {
-    return getJson((window.ADUNA && ADUNA.notice) || '/status-notice')
-      .catch(function () { return getJson('status.json'); })
+    return getJson('status.json')
+      .catch(function () { return getJson((window.ADUNA && ADUNA.notice) || '/status-notice'); })
       .then(describe);
   }
 
