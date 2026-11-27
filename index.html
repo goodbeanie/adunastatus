@@ -117,6 +117,19 @@
   </footer>
 </div>
 
+<div id="down" hidden role="dialog" aria-modal="true" aria-labelledby="down-title">
+  <main class="conn">
+    <div class="spin" role="progressbar" aria-label="Connecting to the server"></div>
+    <h1 id="down-title">Aduna is down</h1>
+    <p class="what" id="down-what"></p>
+    <p class="meta" id="down-meta" aria-live="polite"></p>
+    <div class="cta">
+      <button class="btn ghost" id="down-retry" type="button">Retry</button>
+      <button class="btn ghost" id="down-close" type="button">Close</button>
+    </div>
+  </main>
+</div>
+
 <script src="config.js"></script>
 <script src="home-assets/theme.js"></script>
 <script src="home-assets/landing.js"></script>

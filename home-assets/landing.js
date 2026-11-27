@@ -1,9 +1,10 @@
 // Anything marked data-app opens the app on the server. It checks the server first: if it answers, you go straight to the app,
-// and if it doesn't, you land on the connecting page, which shows the status message and keeps retrying.
+// and if it doesn't, the "Aduna is down" screen opens over this page with the status message and keeps retrying.
 // Without JavaScript the link goes to the connecting page.
 (function () {
   var APP = (window.ADUNA && ADUNA.app) || '/app';
   var HEALTH = window.ADUNA && ADUNA.health;
+  var RETRY = (window.ADUNA && ADUNA.retrySeconds) || 10;
 
   function serverUp() {
     if (!HEALTH || !window.fetch) return Promise.resolve(true);
@@ -16,12 +17,53 @@
       .then(function (up) { if (stop) clearTimeout(stop); return up; });
   }
 
+  var timer = null, busy = false;
+
+  function showDown() {
+    var box = document.getElementById('down');
+    if (!box) { location.href = 'connect.html?go=app'; return; }
+    var what = document.getElementById('down-what'), meta = document.getElementById('down-meta');
+    var retry = document.getElementById('down-retry'), close = document.getElementById('down-close');
+
+    function wait() {
+      var left = RETRY;
+      meta.textContent = 'Retrying connection in ' + left + '…';
+      clearInterval(timer);
+      timer = setInterval(function () {
+        left -= 1;
+        if (left <= 0) { clearInterval(timer); check(); return; }
+        meta.textContent = 'Retrying connection in ' + left + '…';
+      }, 1000);
+    }
+
+    function check() {
+      if (busy) return;
+      busy = true;
+      clearInterval(timer);
+      retry.disabled = true;
+      meta.textContent = 'Connecting…';
+      serverUp().then(function (up) {
+        busy = false;
+        retry.disabled = false;
+        if (up) { meta.textContent = 'Connected. Opening Aduna…'; location.href = APP; return; }
+        wait();
+      });
+    }
+
+    what.textContent = (window.ADUNA && ADUNA.fixedNotice) || 'The server isn’t answering yet. This page keeps trying and opens Aduna on its own.';
+    retry.onclick = check;
+    close.onclick = function () { clearInterval(timer); box.hidden = true; document.body.style.overflow = ''; };
+    box.hidden = false;
+    document.body.style.overflow = 'hidden';
+    wait();
+  }
+
   function wire(a) {
     a.setAttribute('href', APP);
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
       e.preventDefault();
-      serverUp().then(function (up) { location.href = up ? APP : 'connect.html?go=app'; });
+      serverUp().then(function (up) { if (up) location.href = APP; else showDown(); });
     });
   }
 

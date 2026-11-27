@@ -6,6 +6,11 @@
 #bar.warn{background:#f1d98a;color:#3b2f00}
 #bar.down{background:#b3261e;color:#fff}
 
+/* the "Aduna is down" screen over the homepage */
+#down{position:fixed;inset:0;z-index:50;overflow:auto;display:flex;align-items:center;justify-content:center;padding:0 24px;background:var(--cream)}
+#down[hidden]{display:none}
+#down .conn{padding:48px 0}
+
 /* the connecting page */
 .conn{max-width:560px;margin:0 auto;padding:88px 0 96px;text-align:center}
 .conn .spin{width:38px;height:38px;margin:0 auto 26px;border:3px solid var(--line);border-top-color:var(--fg);border-radius:50%;animation:spin 1s linear infinite}

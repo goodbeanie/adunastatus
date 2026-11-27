@@ -9,8 +9,8 @@
 
   var DEFAULT_TEXT = 'Server restart. Aduna will be back shortly.';
 
-  // Always shown when set. Set to null once the server is back.
-  var FIXED = { kind: 'down', text: 'Aduna hit an unexpected server error, so the server is under maintenance. We expect it back on December 1.' };
+  // Always shown when set. It lives in config.js (fixedNotice).
+  var FIXED = ADUNA.fixedNotice ? { kind: 'down', text: ADUNA.fixedNotice } : null;
 
   var manual = null;       // the posted notice: { kind, text } or null
   var unreachable = false; // the server did not answer /healthz twice in a row
