@@ -1,7 +1,7 @@
 {
   "down": true,
-  "message": "Server maintenance in progress.",
-  "backAt": "2026-11-27T23:00:00.000Z",
+  "message": "Aduna is down while we move to a new database. We expect it back around December 1.",
+  "backAt": null,
   "template": "maintenance",
-  "updatedAt": "2026-11-27T22:38:59.534Z"
+  "updatedAt": "2026-11-27T23:00:00.000Z"
 }
