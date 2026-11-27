@@ -10,5 +10,5 @@ window.ADUNA = {
   releases: 'https://github.com/goodbeanie/aduna/releases',
   retrySeconds: 10,
   // where the connecting page sends people once the server answers: connect.html?go=signup
-  targets: { app: '/app', signup: '/app#signup', download: '/download' }
+  targets: { app: '/app', signup: '/app#signup', download: '/download', terms: '/terms' }
 };

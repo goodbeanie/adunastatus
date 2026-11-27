@@ -39,7 +39,7 @@
   var RETRY = (ADUNA.retrySeconds || 5) * 1000;
   var TIMEOUT = 4000; // give up on a single attempt before the next one is due
 
-  // connect.html?go=app | signup | download. Only these three are allowed, so the page cannot be used to send people elsewhere.
+  // connect.html?go=app | signup | download | terms. Only the targets in config.js are allowed, so the page cannot be used to send people elsewhere.
   var go = '';
   try { go = new URLSearchParams(location.search).get('go') || ''; } catch (e) {}
   var DEST = ADUNA.origin + (ADUNA.targets[go] || ADUNA.targets.app);
