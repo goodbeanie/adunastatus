@@ -1,4 +1,7 @@
 {
-  "down": false,
-  "message": ""
+  "down": true,
+  "message": "Server maintenance in progress.",
+  "backAt": "2026-11-27T23:00:00.000Z",
+  "template": "maintenance",
+  "updatedAt": "2026-11-27T22:38:59.534Z"
 }
