@@ -9,11 +9,14 @@
 
   var DEFAULT_TEXT = 'Server restart. Aduna will be back shortly.';
 
+  // Always shown when set. Set to null once the server is back.
+  var FIXED = { kind: 'down', text: 'Aduna hit an unexpected server error, so the server is under maintenance. We expect it back on December 1.' };
+
   var manual = null;       // the posted notice: { kind, text } or null
   var unreachable = false; // the server did not answer /healthz twice in a row
 
   function render() {
-    var m = manual;
+    var m = FIXED || manual;
     if (!m && unreachable) m = { kind: 'down', text: DEFAULT_TEXT };
     if (!m) { bar.className = ''; bar.textContent = ''; return; }
     bar.className = 'show ' + m.kind;
