@@ -1,10 +1,40 @@
-// If you're already signed in, the buttons just open the app (through the connecting page, which waits for the server if it is down).
-try{
-  if(localStorage.getItem('aduna_in')||localStorage.getItem('aduna_token')){ // aduna_token: people who signed in before cookies existed
-    document.querySelectorAll('a.go').forEach(function(a){a.textContent='Open Aduna';a.setAttribute('href','connect.html?go=app');});
-    document.querySelectorAll('a.login').forEach(function(a){a.style.display='none'});
+// Anything marked data-app opens the app on the server. It checks the server first: if it answers, you go straight to the app,
+// and if it doesn't, you land on the connecting page, which shows the status message and keeps retrying.
+// Without JavaScript the link goes to the connecting page.
+(function () {
+  var APP = (window.ADUNA && ADUNA.app) || '/app';
+  var HEALTH = window.ADUNA && ADUNA.health;
+
+  function serverUp() {
+    if (!HEALTH || !window.fetch) return Promise.resolve(true);
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var stop = ctl ? setTimeout(function () { ctl.abort(); }, 4000) : null;
+    return fetch(HEALTH + '?t=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (t) { return t.trim() === 'ok'; })
+      .catch(function () { return false; })
+      .then(function (up) { if (stop) clearTimeout(stop); return up; });
   }
-}catch(e){}
+
+  function wire(a) {
+    a.setAttribute('href', APP);
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault();
+      serverUp().then(function (up) { location.href = up ? APP : 'connect.html?go=app'; });
+    });
+  }
+
+  // already signed in: the main buttons just open the app
+  try{
+    if(localStorage.getItem('aduna_in')||localStorage.getItem('aduna_token')){ // aduna_token: people who signed in before cookies existed
+      document.querySelectorAll('a.go').forEach(function(a){a.textContent='Open Aduna';a.setAttribute('data-app','');});
+      document.querySelectorAll('a.login').forEach(function(a){a.style.display='none'});
+    }
+  }catch(e){}
+
+  document.querySelectorAll('a[data-app]').forEach(wire);
+})();
 
 // Member goal: the hero card shows how many people have joined and how far that is toward the goal.
 // The numbers come from GET /api/public/members ({ count, goal }). If they can't be fetched (the server is down, say) the card just states the goal (class "off").
