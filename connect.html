@@ -12,7 +12,6 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div id="bar" role="status" aria-live="polite"></div>
 
 <div class="wrap">
   <nav>
@@ -25,7 +24,7 @@
     <p class="what" id="what" aria-live="polite">Checking the server…</p>
     <p class="meta" id="meta"></p>
     <div class="cta">
-      <button class="btn ghost" id="now" type="button">Try now</button>
+      <button class="btn ghost" id="now" type="button">Retry</button>
       <a class="btn ghost" href="/">Back</a>
     </div>
   </main>
@@ -42,9 +41,9 @@
   // connect.html?go=app | signup | download | terms. Only the targets in config.js are allowed, so the page cannot be used to send people elsewhere.
   var go = '';
   try { go = new URLSearchParams(location.search).get('go') || ''; } catch (e) {}
+  if (!go && location.hash === '#signup') go = 'signup';
   var DEST = ADUNA.origin + (ADUNA.targets[go] || ADUNA.targets.app);
 
-  var bar = document.getElementById('bar');
   var title = document.getElementById('title');
   var what = document.getElementById('what');
   var meta = document.getElementById('meta');
@@ -70,18 +69,12 @@
       .catch(function () {});
   }
 
-  function showBar() {
-    if (!notice) { bar.className = ''; bar.textContent = ''; return; }
-    bar.className = 'show ' + (notice.down ? 'down' : 'warn');
-    bar.textContent = notice.text;
-  }
-
   function explain() {
     if (navigator.onLine === false) {
       title.textContent = 'You’re offline';
       what.textContent = 'Check your internet connection. Aduna will open as soon as you’re back online.';
     } else if (notice && notice.text) {
-      title.textContent = 'Waiting for Aduna';
+      title.textContent = notice.down ? 'Aduna is down' : 'Waiting for Aduna';
       what.textContent = notice.text;
     } else {
       title.textContent = 'Server restart';
@@ -96,7 +89,7 @@
     bits.push(Math.max(0, Math.round((Date.now() - startedAt) / 1000)) + 's elapsed');
     if (!busy && nextAt) {
       var left = Math.max(0, Math.ceil((nextAt - Date.now()) / 1000));
-      bits.push('trying again in ' + left + 's');
+      bits.push('retrying connection in ' + left + '…');
     }
     meta.textContent = bits.join(' · ');
   }
@@ -115,7 +108,6 @@
       attempts += 1;
       busy = false;
       now.disabled = false;
-      showBar();
       if (up) {
         done = true;
         clearInterval(tickTimer);
