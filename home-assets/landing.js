@@ -50,7 +50,8 @@
       });
     }
 
-    what.textContent = (window.ADUNA && ADUNA.fixedNotice) || 'The server isn’t answering yet. This page keeps trying and opens Aduna on its own.';
+    what.textContent = 'The server isn’t answering yet. This page keeps trying and opens Aduna on its own.';
+    if (window.AdunaStatus) AdunaStatus.load().then(function (n) { if (n && n.text) what.textContent = n.text; }).catch(function () {});
     retry.onclick = check;
     close.onclick = function () { clearInterval(timer); box.hidden = true; document.body.style.overflow = ''; };
     box.hidden = false;

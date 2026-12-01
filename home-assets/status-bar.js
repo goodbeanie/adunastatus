@@ -1,6 +1,6 @@
 // The bar across the top of the homepage.
 // 1. A notice posted from /admin.html (stored at /status-notice, with status.json as the fallback) shows as a bar:
-//    red when the server is down, yellow for a warning, and nothing when there is no notice.
+//    red when the server is down, yellow for a warning, green when all is good, and nothing when there is no notice.
 // 2. If nobody has posted a notice but the server stops answering /healthz twice in a row, the default
 //    "Server restart" bar appears by itself and goes away when the server answers again.
 (function () {
@@ -9,14 +9,11 @@
 
   var DEFAULT_TEXT = 'Server restart. Aduna will be back shortly.';
 
-  // Always shown when set. It lives in config.js (fixedNotice).
-  var FIXED = ADUNA.fixedNotice ? { kind: 'down', text: ADUNA.fixedNotice } : null;
-
   var manual = null;       // the posted notice: { kind, text } or null
   var unreachable = false; // the server did not answer /healthz twice in a row
 
   function render() {
-    var m = FIXED || manual;
+    var m = manual;
     if (!m && unreachable) m = { kind: 'down', text: DEFAULT_TEXT };
     if (!m) { bar.className = ''; bar.textContent = ''; return; }
     bar.className = 'show ' + m.kind;
@@ -25,7 +22,7 @@
 
   function loadStatus() {
     return AdunaStatus.load()
-      .then(function (n) { manual = n ? { kind: n.down ? 'down' : 'warn', text: n.text } : null; })
+      .then(function (n) { manual = n ? { kind: n.kind, text: n.text } : null; })
       .catch(function () { /* keep whatever we had */ });
   }
 

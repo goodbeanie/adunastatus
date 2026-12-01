@@ -66,8 +66,10 @@ export async function onRequestPost({ request, env }) {
     backAt = new Date(t).toISOString();
   }
 
+  const kind = ['down', 'warn', 'good'].includes(b.kind) ? b.kind : b.down ? 'down' : 'warn';
   const notice = {
-    down: !!b.down,
+    down: kind === 'down',
+    kind,
     message,
     backAt,
     template: String(b.template || '').slice(0, 30),

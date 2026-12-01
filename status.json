@@ -1,7 +1,8 @@
 {
-  "down": true,
-  "message": "Aduna hit an unexpected server error, so the server is under maintenance. We expect it back on December 1.",
+  "down": false,
+  "kind": "",
+  "message": "",
   "backAt": null,
-  "template": "maintenance",
-  "updatedAt": "2026-11-27T23:00:00.000Z"
+  "template": "",
+  "updatedAt": null
 }

@@ -1,6 +1,6 @@
 // Shared by the homepage bar, the connect page and the admin preview.
 // Reads status.json from this site first. If that can't be read, falls back to the live notice from the Aduna server (set in /admin > Status).
-// A notice looks like { down, message, backAt (ISO time or null) }.
+// A notice looks like { down, kind ('down' | 'warn' | 'good'), message, backAt (ISO time or null) }.
 (function () {
   function when(iso) {
     var d = new Date(iso);
@@ -22,7 +22,8 @@
         text += t > Date.now() ? ' Back up around ' + when(s.backAt) + '.' : ' Should be back any moment.';
       }
     }
-    return { down: !!s.down, text: text };
+    var kind = s.kind === 'good' || s.kind === 'warn' || s.kind === 'down' ? s.kind : s.down ? 'down' : 'warn';
+    return { down: kind === 'down', kind: kind, text: text };
   }
 
   // a server that is off can leave a request hanging, so give up after a few seconds and use the saved copy (status.json) instead

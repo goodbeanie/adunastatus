@@ -30,6 +30,7 @@
   .bar { padding: 10px 14px; border-radius: 8px; text-align: center; font-size: 16px; }
   .bar.warn { background: #f1d98a; color: #3b2f00; }
   .bar.down { background: #b3261e; color: #fff; }
+  .bar.good { background: #2e7d32; color: #fff; }
   .bar.none { background: #1d1f27; color: #8e91a0; border: 1px dashed #343747; }
   #out { margin-top: 14px; min-height: 1.4em; font-size: 15px; }
   #out.err { color: #ff8a80; }
@@ -55,7 +56,7 @@
 
   <div id="kindBox" hidden>
     <label for="kind">Bar colour</label>
-    <select id="kind"><option value="down">Red (server is down)</option><option value="warn">Yellow (warning)</option></select>
+    <select id="kind"><option value="down">Red (server is down)</option><option value="warn">Yellow (warning)</option><option value="good">Green (all good)</option></select>
   </div>
 
   <div id="timeBox" hidden>
@@ -86,11 +87,12 @@
 (function () {
   // time: 'ask' = back-up time input is shown and required; 'optional' = shown but can be left empty; false = not shown
   var T = {
-    restart:     { label: 'Server restart',     down: true,  time: 'optional', msg: 'Server restart. Aduna will be back shortly.' },
-    maintenance: { label: 'Server maintenance', down: true,  time: 'ask',      msg: 'Server maintenance in progress.' },
-    crash:       { label: 'Server crash',       down: true,  time: 'optional', msg: 'The server crashed. We’re working on it.' },
-    slow:        { label: 'Slow / degraded',    down: false, time: false,      msg: 'Aduna is running slowly right now. We’re looking into it.' },
-    custom:      { label: 'Custom',             down: false, time: 'optional', msg: '' }
+    restart:     { label: 'Server restart',     kind: 'down', time: 'optional', msg: 'Server restart. Aduna will be back shortly.' },
+    maintenance: { label: 'Server maintenance', kind: 'down', time: 'ask',      msg: 'Server maintenance in progress.' },
+    crash:       { label: 'Server crash',       kind: 'down', time: 'optional', msg: 'The server crashed. We’re working on it.' },
+    slow:        { label: 'Slow / degraded',    kind: 'warn', time: false,      msg: 'Aduna is running slowly right now. We’re looking into it.' },
+    back:        { label: 'Back online',        kind: 'good', time: false,      msg: 'Aduna is back online.' },
+    custom:      { label: 'Custom',             kind: 'warn', time: 'optional', msg: '' }
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -118,7 +120,7 @@
     var t = T[k];
     [].forEach.call($('templates').children, function (b) { b.classList.toggle('on', b.dataset.t === k); });
     msg.value = t.msg;
-    kind.value = t.down ? 'down' : 'warn';
+    kind.value = t.kind;
     $('kindBox').hidden = k !== 'custom';
     $('timeBox').hidden = !t.time;
     $('timeReq').textContent = t.time === 'ask' ? '(needed)' : '(optional)';
@@ -126,18 +128,18 @@
     preview();
   }
 
-  function isDown() { return current === 'custom' ? kind.value === 'down' : T[current].down; }
+  function levelOf() { return current === 'custom' ? kind.value : T[current].kind; }
   function backIso() { return back.value ? new Date(back.value).toISOString() : null; }
 
   function show(el, n) {
     if (!n) { el.className = 'bar none'; el.textContent = 'Nothing to show'; return; }
-    el.className = 'bar ' + (n.down ? 'down' : 'warn');
+    el.className = 'bar ' + n.kind;
     el.textContent = n.text;
   }
 
   function preview() {
     var text = msg.value.trim();
-    show($('preview'), text ? AdunaStatus.describe({ down: isDown(), message: text, backAt: T[current].time ? backIso() : null }) : null);
+    show($('preview'), text ? AdunaStatus.describe({ kind: levelOf(), message: text, backAt: T[current].time ? backIso() : null }) : null);
   }
 
   function loadCurrent() {
@@ -167,7 +169,7 @@
     if (!text) return say('Write a message first.', 'err');
     if (T[current].time === 'ask' && !back.value) return say('Pick when the server will be back up.', 'err');
     say('Posting…');
-    call('POST', { down: isDown(), message: text, backAt: T[current].time ? backIso() : null, template: current })
+    call('POST', { kind: levelOf(), down: levelOf() === 'down', message: text, backAt: T[current].time ? backIso() : null, template: current })
       .then(function () { say('Posted.', 'ok'); loadCurrent(); })
       .catch(function (e) { say(e.message, 'err'); });
   });
