@@ -1,10 +1,8 @@
 @font-face{font-family:'Bree Serif';src:url('bree-serif.woff2') format('woff2');font-display:swap}
-/* default look: black with a pale tan accent ("Noir"). The old cream look is kept as the Parchment theme (:root.parch below). */
-:root{--cream:#050504;--ink:#f2e8d5;--muted:#a39a88;--line:#2a2721;--card:#11100e;--gold:#e6d5b8;--green:#3fb577;
-  --fg:#f2e8d5;--accent:#e6d5b8;--on-accent:#0a0a09;--band:#13110e;--band-fg:#e6d5b8;--band-muted:#a69c88;
-  --d-bg:#141311;--d-bg2:#0e0d0c;--d-bg3:#0a0a09;--d-field:#1d1b17;--d-line:#3a362d;--d-text:#eee3cd;--d-muted:#958e7d;--d-sel:#262219;
-  color-scheme:dark}
-/* Parchment, the page's original cream look */
+:root{color-scheme:dark;--cream:#070707;--ink:#111112;--muted:#a1987f;--line:#26231d;--card:#fff;--gold:#e0b04a;--green:#3fb577;
+  --fg:#efe8d8;--accent:#e3d0a8;--on-accent:#14110d;--band:#14120e;--band-fg:#efe8d8;--band-muted:#a89f88;
+  --d-bg:#15130f;--d-bg2:#100e0b;--d-bg3:#0c0b09;--d-field:#24211a;--d-line:#322d22;--d-text:#e6dcc4;--d-muted:#9a917b}
+/* Parchment, the page's original cream look (theme.js turns it on with :root.parch) */
 :root.parch{--cream:#fffbef;--ink:#111112;--muted:#6d675a;--line:#e7dfc8;--card:#fff;--gold:#e0b04a;
   --fg:#111112;--accent:#111112;--on-accent:#fffbef;--band:#111112;--band-fg:#fffbef;--band-muted:#b9b3a5;
   --d-bg:#2a2a2d;--d-bg2:#222225;--d-bg3:#18181a;--d-field:#363639;--d-line:#3a3a3e;--d-text:#e5e1d6;--d-muted:#98948a;--d-sel:#2f2f33;
@@ -33,14 +31,16 @@ h1{font-weight:400;font-size:clamp(44px,7vw,88px);line-height:1.04;letter-spacin
 .try{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .try-label{font-size:16px;color:var(--muted)}
 .dots{display:flex;flex-wrap:wrap;gap:8px}
-/* two columns on a wide screen: the words on the left, the member goal on the right, so the goal is on the first screen */
+/* two columns on a wide screen: the words and the member goal on the left, the tall column of boards on the right */
 @media(min-width:1000px){
-  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;padding:56px 0 64px}
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 56px;align-items:center;padding:56px 0 64px}
   .hero h1{font-size:clamp(52px,5.4vw,76px)}
-  .hero .goal{margin:0}
+  .hero .stage{grid-column:2;grid-row:1 / span 2}
+  .hero .stage.goalstage{grid-column:1;grid-row:2}
 }
+@media(max-width:999px){.hero .stage{order:2}.hero .stage.goalstage{order:1}}
 /* member goal (landing.js fills in the number from /api/public/members). Drawn in the page's band colours so a theme pick restyles it. */
-.goal{margin:0;border-radius:14px;background:var(--band);color:var(--band-fg);padding:44px 40px;text-align:left;transition:background-color .3s,color .3s}
+.goal{margin:0;border-radius:14px;background:var(--band);color:var(--band-fg);border:1px solid var(--line);padding:44px 40px;text-align:left;transition:background-color .3s,color .3s}
 .goal-kicker{font-size:20px;color:var(--band-muted)}
 .goal-count{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin:12px 0 26px;line-height:1}
 .goal-count b{font-weight:400;font-size:clamp(72px,10vw,128px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -71,10 +71,9 @@ h2{font-weight:400;font-size:clamp(36px,5vw,64px);line-height:1.08;letter-spacin
 .sw{cursor:pointer;font-family:inherit;position:relative;display:block;width:30px;height:30px;padding:0;border-radius:50%;border:2px solid var(--line);font-size:0;line-height:0}
 .sw::after{content:"";position:absolute;inset:7px;border-radius:50%;background:currentColor}
 @media(pointer:coarse){.sw{width:38px;height:38px}.sw::after{inset:10px}}
-.final{text-align:center;padding:40px 0 56px}
+.final{position:relative;text-align:center;padding:40px 0 56px}
 .final .logo-ic{margin:0 auto}
 .final h2{font-size:clamp(44px,7vw,92px);margin:18px 0 28px}
-footer{border-top:2px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:17px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:900px){.two{grid-template-columns:1fr;gap:28px}.two>div:first-child{position:static}.split{grid-template-columns:1fr}nav .links a.t{display:none}}
 @media(max-width:560px){.btn.big{height:54px;font-size:21px}}
 #pwa-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:min(92vw,440px);background:#111112;color:#fff;padding:14px 18px;border-radius:14px;font-size:15px;line-height:1.4;box-shadow:0 8px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:50}
@@ -94,9 +93,81 @@ footer{border-top:2px solid var(--line);padding:32px 0 48px;color:var(--muted);f
 .is18{background:#271c17 !important;color:#f09a5a !important;border-color:#271c17 !important}
 .is20{background:#1d1a17 !important;color:#ecd5b6 !important;border-color:#1d1a17 !important}
 .is21{background:#f6f0e4 !important;color:#6f5233 !important}
-.is22{background:#050504 !important;color:#e6d5b8 !important;border-color:#3a352b !important}
-.goal{border:1px solid var(--line)}
-.is19{margin-top:24px !important;border:none !important;justify-content:center !important}
+.is22{background:#070707 !important;color:#e3d0a8 !important;border-color:#3a352a !important}
+
+/* angled boards with small examples of features: three in the hero, two under the "What's inside" heading, one on each side of the closing line. landing.js sets --mx and --my (-1 to 1, from the mouse) on each .stage,
+   and each board moves a few pixels by its own depth (--p). They follow the theme through the --d-* colours. */
+html{overflow-x:clip}
+.stage::before{content:"";position:absolute;inset:-6% -10%;pointer-events:none;
+  background:radial-gradient(closest-side at 28% 22%,color-mix(in srgb,var(--accent) 34%,transparent),transparent),radial-gradient(closest-side at 78% 55%,color-mix(in srgb,var(--accent) 24%,transparent),transparent),radial-gradient(closest-side at 35% 88%,color-mix(in srgb,var(--accent) 20%,transparent),transparent)}
+.stage{--sc:1;--w:520px;--h:740px;position:relative;height:calc(var(--h)*var(--sc));perspective:1300px;pointer-events:none}
+.deck{position:absolute;left:50%;top:0;width:var(--w);height:var(--h);margin-left:calc(var(--w)/-2);transform-origin:50% 0;scale:var(--sc);transform-style:preserve-3d;
+  transform:rotateX(calc(6deg + var(--my,0)*-2deg)) rotateY(calc(var(--ry,-14deg) + var(--mx,0)*2.5deg))}
+.board{position:absolute;width:250px;padding:14px 15px 16px;border-radius:16px;background:var(--d-bg);color:var(--d-text);border:1px solid var(--d-line);font-size:14px;line-height:1.35;
+  box-shadow:0 22px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);will-change:transform;
+  transform:translate3d(calc(var(--mx,0)*var(--p)*7px),calc(var(--my,0)*var(--p)*5px),var(--z)) rotateZ(var(--rz))}
+.b1{left:0;top:14px;--p:.8;--z:30px;--rz:-3deg}
+.b2{right:18px;top:250px;--p:1.4;--z:80px;--rz:3deg}
+.b3{left:26px;top:470px;--p:1.1;--z:50px;--rz:-2deg}
+.b4{left:0;top:6px;--p:.9;--z:40px;--rz:-3deg}
+.b5{right:0;top:150px;--p:1.4;--z:70px;--rz:3deg}
+.b6{left:14px;top:24px;--p:1.2;--z:50px;--rz:-4deg}
+.b7{right:14px;top:60px;--p:.9;--z:60px;--rz:3deg}
+.stage.side{--h:380px;--sc:.85;--ry:12deg;margin-top:28px}
+.stage.flank{display:none;position:absolute;top:8px;width:280px;--w:280px;--h:230px}
+.flank.fl{left:-6px;--ry:12deg}
+.flank.fr{right:-6px}
+.board h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:400;font-size:15px;color:var(--accent);margin-bottom:10px}
+.board h3 span{color:var(--d-muted);font-size:13px}
+.board h3 em{font-style:normal;font-size:11px;letter-spacing:.06em;border:1px solid var(--accent);border-radius:6px;padding:1px 6px}
+.board p{margin:0}
+.board{text-align:left}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and (background:color-mix(in srgb,red,blue)){
+  .board{background:linear-gradient(145deg,color-mix(in srgb,var(--d-text) 15%,transparent),color-mix(in srgb,var(--d-text) 3%,transparent)),color-mix(in srgb,var(--d-bg) 38%,transparent);
+    border-color:color-mix(in srgb,var(--d-text) 22%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+    box-shadow:0 22px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14)}
+}
+.stage.goalstage{--h:330px;--ry:7deg}
+.goal.board{left:0;top:10px;width:100%;padding:28px 30px;font-size:inherit;--p:1;--z:40px;--rz:-1.5deg}
+.goal.board .goal-count{margin:12px 0 22px}
+.goal.board .goal-count b{font-size:clamp(64px,7vw,96px)}
+.goal.board .goal-note{margin-top:16px;font-size:19px}
+.goal.board.off .goal-note{margin-top:12px;font-size:clamp(24px,3vw,34px)}
+@media(min-width:1000px) and (max-width:1100px){.stage{--sc:.85}}
+.board .msg{display:flex;gap:9px;margin-top:9px}
+.board .msg b{font-weight:400}
+.board .msg p{color:var(--d-muted)}
+.board .msg .rep{font-size:12px}
+.board .av{flex:none;display:block;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#e3d0a8,#9c7f4e)}
+.board .a2{background:linear-gradient(135deg,#cfa9a0,#7a4a46)}
+.board .a3{background:linear-gradient(135deg,#9fbfa8,#4d7a5c)}
+.board .a4{background:linear-gradient(135deg,#a9b4d6,#515d8f)}
+.board .rx span{display:inline-block;margin:5px 5px 0 0;padding:2px 8px;border-radius:10px;background:var(--d-field);font-size:12px}
+.board svg{width:11px;height:11px;margin-right:4px;vertical-align:-1px;fill:currentColor}
+.board .vc{list-style:none;display:grid;gap:8px}
+.board .vc li{display:flex;align-items:center;gap:9px}
+.board .vc .av{width:26px;height:26px}
+.board .talk .av{box-shadow:0 0 0 2px var(--d-bg),0 0 0 4px #5ad08b}
+.board .chip{margin-top:12px;display:inline-block;padding:4px 10px;border-radius:999px;background:var(--d-field);font-size:12px;color:var(--accent)}
+/* the drawing is a stand-in: once landing-cat.jpg exists it covers it */
+.board .pic{height:120px;border-radius:10px;background:url(landing-cat.jpg) 50% 38%/cover,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23a7a468'/%3E%3Cstop offset='1' stop-color='%23485538'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='220' height='120' fill='url(%23g)'/%3E%3Cg fill='%23f0d98a' opacity='.35'%3E%3Ccircle cx='30' cy='22' r='9'/%3E%3Ccircle cx='188' cy='30' r='12'/%3E%3Ccircle cx='150' cy='12' r='6'/%3E%3Ccircle cx='56' cy='50' r='5'/%3E%3C/g%3E%3Cg stroke='%23cdd7a0' stroke-width='1.4' opacity='.7' fill='none'%3E%3Cpath d='M10 120Q14 96 8 80'/%3E%3Cpath d='M34 120Q36 100 44 84'/%3E%3Cpath d='M186 120Q184 98 196 82'/%3E%3Cpath d='M208 120Q206 100 212 88'/%3E%3C/g%3E%3Cellipse cx='110' cy='118' rx='38' ry='34' fill='%230f0f11'/%3E%3Cg transform='rotate(-8 110 62)'%3E%3Cpolygon points='84,52 86,24 108,40' fill='%230f0f11'/%3E%3Cpolygon points='136,52 134,24 112,40' fill='%230f0f11'/%3E%3Cpolygon points='89,46 90,31 101,40' fill='%2342302f'/%3E%3Cpolygon points='131,46 130,31 119,40' fill='%2342302f'/%3E%3Cellipse cx='110' cy='62' rx='27' ry='24' fill='%23131315'/%3E%3Cellipse cx='99' cy='60' rx='5.5' ry='6' fill='%23ecb94c'/%3E%3Cellipse cx='121' cy='60' rx='5.5' ry='6' fill='%23ecb94c'/%3E%3Cellipse cx='99' cy='60' rx='1.5' ry='4.5' fill='%23101010'/%3E%3Cellipse cx='121' cy='60' rx='1.5' ry='4.5' fill='%23101010'/%3E%3Ccircle cx='97.5' cy='58' r='1.2' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='119.5' cy='58' r='1.2' fill='%23fff' opacity='.8'/%3E%3Cpolygon points='107,69 113,69 110,73' fill='%232d2226'/%3E%3C/g%3E%3C/svg%3E") center/cover}
+.board .cap{margin-top:9px}
+.board .tags span{margin-right:8px;color:var(--accent);font-size:13px}
+.board .song,.board .meta{margin-top:6px;font-size:12px;color:var(--d-muted)}
+.board .ping{color:var(--accent);background:var(--d-field);border-radius:4px;padding:0 4px}
+.board .pic.gif{background:url(victorydance.gif) center/cover,linear-gradient(135deg,#7fd1b9,#3a6fb0 60%,#2b2f6b)}
+.board .sws{display:flex;gap:8px;margin-bottom:10px}
+.board .sws i{display:block;width:26px;height:26px;border-radius:50%;border:2px solid var(--d-line)}
+.board .s1{background:#1d1a17}.board .s2{background:#f6f0e4}.board .s3{background:#161b2a}.board .s4{background:#17221d}.board .s5{background:#241a2b}
+.board .chs{list-style:none;display:grid;gap:7px;color:var(--d-muted)}
+.board .chs li:first-child{color:var(--d-text)}
+@media(max-width:640px){.stage{--sc:.72}}
+@media(max-width:420px){.stage{--sc:.6}}
+@media(max-width:1100px){.stage.side{--sc:.7}}
+@media(max-width:640px){.stage.side{--sc:.62}}
+@media(max-width:420px){.stage.side{--sc:.55}}
+@media(min-width:1120px){.stage.flank{display:block}}
+@media (prefers-reduced-motion:reduce){.board{will-change:auto}}
 
 /* theme preview: the swatches in "Eleven themes" restyle this page (landing.js sets the variables) */
 .sw[aria-pressed=true]{outline:3px solid var(--fg);outline-offset:3px}
@@ -112,3 +183,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--fg);outline-offset:
 .logo-wm,.logo-ic{display:block;background:var(--fg);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:left center;mask-position:left center;-webkit-mask-size:contain;mask-size:contain;transition:background-color .3s}
 .logo-wm{width:140px;height:44px;-webkit-mask-image:url(aduna-wordmark.png);mask-image:url(aduna-wordmark.png)}
 .logo-ic{width:101px;height:110px;-webkit-mask-position:center;mask-position:center;-webkit-mask-image:url(aduna-icon.png);mask-image:url(aduna-icon.png)}
+
+/* Glass: a dark page with soft colour behind frosted-glass cards (.board, .goal, .plain, .cipher). It is the Glass swatch (data-theme="g-glass"), which landing.js turns into html.glass.
+   Blur only shows where there is something to blur, so the page gets a few soft colour glows that stay put while the cards move over them. */
+.is23{background:linear-gradient(135deg,#070a14,#1a1530) !important;color:#a5b4ff !important;border-color:#2c3150 !important}
+html.glass body{background-image:radial-gradient(42vmax 42vmax at 10% 6%,rgba(165,180,255,.26),transparent 70%),radial-gradient(38vmax 38vmax at 90% 28%,rgba(124,92,255,.24),transparent 70%),radial-gradient(46vmax 46vmax at 28% 100%,rgba(45,212,191,.16),transparent 70%),linear-gradient(150deg,#070a14,#0f1424 55%,#1a1530);background-attachment:fixed}
+html.glass .dark{background:transparent}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html.glass :is(.board,.goal,.plain,.cipher){background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),rgba(16,20,38,.42);border:1px solid rgba(255,255,255,.16);
+    -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 22px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.16)}
+}
