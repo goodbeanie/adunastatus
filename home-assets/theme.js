@@ -36,10 +36,13 @@
       };
     }
     NAMES.forEach(function (n) { if (v[n]) root.style.setProperty(n, v[n]); else root.style.removeProperty(n); });
-    root.style.colorScheme = t ? (t[0] ? 'dark' : 'light') : '';
+    // no id = Noir (the page's default black and tan, from landing.css); parchment = the original cream look (:root.parch)
+    root.classList.toggle('parch', id === 'parchment');
+    root.style.colorScheme = t ? (t[0] ? 'dark' : 'light') : (id === 'parchment' ? 'light' : 'dark');
     root.classList.toggle('lt', !!t && !t[0]);
-    if (meta) meta.setAttribute('content', t ? t[1] : metaOrig);
-    document.querySelectorAll('.sw[data-theme]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme') === id)); });
+    if (meta) meta.setAttribute('content', t ? t[1] : (id === 'parchment' ? '#fffbef' : metaOrig));
+    var shown = id || 'noir';
+    document.querySelectorAll('.sw[data-theme]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme') === shown)); });
   }
 
   var KEY = 'aduna-theme'; // the app's own key (themes.js STORE): { id, custom, serverThemes }
@@ -49,18 +52,19 @@
     try {
       var s = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (!s || typeof s !== 'object') s = {};
-      s.id = id; // keeps a custom theme and the server-theme switch if the browser already had them
+      if (id === 'noir') delete s.id; // Noir is this page's own default, not an app theme: clearing the pick lets the app open in its default
+      else s.id = id; // keeps a custom theme and the server-theme switch if the browser already had them
       localStorage.setItem(KEY, JSON.stringify(s));
     } catch (e) { /* storage blocked: the pick still applies to this page */ }
   }
 
-  // someone who picked a look before sees it here too; anything this page cannot draw (gradient, custom, device) leaves the default
+  // someone who picked a look before sees it here too; anything this page cannot draw (gradient, custom, device) leaves the default (Noir)
   var saved = null;
   try { saved = (JSON.parse(localStorage.getItem(KEY) || 'null') || {}).id; } catch (e) { /* ignore */ }
-  var start = saved && (saved === 'parchment' || THEMES[saved]) ? saved : 'parchment';
+  var start = saved && (saved === 'parchment' || THEMES[saved]) ? saved : null;
   apply(start);
 
   document.querySelectorAll('.sw[data-theme]').forEach(function (b) {
-    b.addEventListener('click', function () { var id = b.getAttribute('data-theme'); apply(id); remember(id); });
+    b.addEventListener('click', function () { var id = b.getAttribute('data-theme'); apply(id === 'noir' ? null : id); remember(id); });
   });
 })();

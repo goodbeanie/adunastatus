@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aduna: to gather.</title>
 <meta name="description" content="Aduna is a chat app for your people. Servers, live chat, end-to-end encrypted DMs, voice and video calls, and themes.">
-<meta name="theme-color" content="#fffbef">
+<meta name="theme-color" content="#050504">
 <meta name="google-adsense-account" content="ca-pub-8339145384563901">
 <meta property="og:title" content="Aduna: to gather.">
 <meta property="og:description" content="Servers, live chat, encrypted DMs, calls and themes. Come gather.">
@@ -16,6 +16,7 @@
 <link rel="apple-touch-icon" href="home-assets/apple-touch-icon.png">
 <link rel="stylesheet" href="home-assets/landing.css">
 <link rel="stylesheet" href="home-assets/site-footer.css">
+<link rel="stylesheet" href="home-assets/boards.css">
 <link rel="stylesheet" href="site.css">
 <script src="/pwa.js" defer></script>
 </head>
@@ -43,6 +44,7 @@
       <div class="try" role="group" aria-label="Try a theme on this page">
         <span class="try-label">Try a look. Your pick carries into sign-up.</span>
         <div class="dots">
+          <button type="button" class="is22 sw" data-theme="noir" aria-pressed="true" aria-label="Noir" title="Noir">Noir</button>
           <button type="button" class="is20 sw" data-theme="zen" aria-pressed="false" aria-label="Zen" title="Zen">Zen</button>
           <button type="button" class="is21 sw" data-theme="zen-light" aria-pressed="false" aria-label="Zen Light" title="Zen Light">Zen Light</button>
           <button type="button" class="is8 sw" data-theme="parchment" aria-pressed="false" aria-label="Parchment" title="Parchment">Parchment</button>
@@ -68,6 +70,59 @@
     </aside>
   </header>
 </div>
+
+<section class="boards-sec" aria-labelledby="look-title"><div class="wrap">
+  <h2 id="look-title">Take a look around.</h2>
+  <p class="sub">A few corners of Aduna: a channel, a voice room, a theme, a server and a private chat.</p>
+
+  <!-- decorative mock-ups of real screens; the feature list below says the same thing in words -->
+  <div class="stage" id="boards" aria-hidden="true"><div class="scene">
+
+    <div class="board b-chat">
+      <div class="b-head"><b># general</b><span>Live chat</span></div>
+      <div class="msg"><span class="av">M</span><div><p><span class="n">Mina</span><span class="t">7:42</span></p><p>Running late, save me a seat.</p></div></div>
+      <div class="msg"><span class="av">J</span><div><div class="reply">Mina: Running late, save me a seat.</div><p><span class="n">Jo</span><span class="ment">@Mina</span> I'll bring the dumplings.</p><span class="chip">+3</span></div></div>
+      <div class="typing"><span><i></i><i></i><i></i></span>Sam is typing</div>
+    </div>
+
+    <div class="board b-voice">
+      <div class="b-head"><b>Lounge</b><span>Voice and video</span></div>
+      <div class="vgrid">
+        <div class="vtile live"><span class="av">M</span><span class="nm">Mina</span></div>
+        <div class="vtile"><span class="av">J</span><span class="nm">Jo</span></div>
+        <div class="vtile"><span class="av">S</span><span class="nm">Sam</span></div>
+        <div class="vtile"><span class="av">K</span><span class="nm">Kai</span></div>
+      </div>
+      <div class="ctl"><span class="pill on">Mic</span><span class="pill">Camera</span><span class="pill">Share screen</span></div>
+    </div>
+
+    <div class="board b-theme">
+      <div class="b-head"><b>Your look</b><span>Themes</span></div>
+      <div class="dots2"><span class="dot is22"></span><span class="dot is21"></span><span class="dot is9"></span><span class="dot is10"></span><span class="dot is11"></span><span class="dot is15"></span><span class="dot is18"></span></div>
+      <div class="mini"><span class="sq" style="background:#050504"></span><span class="arr">+</span><span class="sq" style="background:#e6d5b8"></span><span>two colours</span><span class="res">your theme</span></div>
+    </div>
+
+    <div class="board b-server">
+      <div class="b-head"><b>Dumpling Club</b><span>Servers</span></div>
+      <div class="cat">Welcome</div>
+      <div class="ch"><span># rules</span></div>
+      <div class="ch"><span># announcements</span></div>
+      <div class="cat">Hangout</div>
+      <div class="ch on"><span># general</span></div>
+      <div class="ch"><span># recipes</span><span class="badge">3</span></div>
+      <div class="ch"><span>Lounge (voice)</span></div>
+    </div>
+
+    <div class="board b-dm">
+      <div class="b-head"><b>Direct message</b>
+        <span style="display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Encrypted</span></div>
+      <div class="bub">Running late, save me a seat. I'll bring the dumplings.</div>
+      <div class="bub me">Saved. Bring extra.</div>
+      <div class="safe">Safety number. Check it matches on both ends.<code>48213 77045 20918 63357</code></div>
+    </div>
+
+  </div></div>
+</div></section>
 
 <section id="features"><div class="wrap two">
   <div>
@@ -132,6 +187,7 @@
 
 <script src="config.js"></script>
 <script src="home-assets/theme.js"></script>
+<script src="home-assets/boards.js"></script>
 <script src="home-assets/landing.js"></script>
 <script src="home-assets/status-shared.js"></script>
 <script src="home-assets/status-bar.js"></script>

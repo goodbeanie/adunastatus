@@ -1,7 +1,14 @@
 @font-face{font-family:'Bree Serif';src:url('bree-serif.woff2') format('woff2');font-display:swap}
-:root{--cream:#fffbef;--ink:#111112;--muted:#6d675a;--line:#e7dfc8;--card:#fff;--gold:#e0b04a;--green:#3fb577;
+/* default look: black with a pale tan accent ("Noir"). The old cream look is kept as the Parchment theme (:root.parch below). */
+:root{--cream:#050504;--ink:#f2e8d5;--muted:#a39a88;--line:#2a2721;--card:#11100e;--gold:#e6d5b8;--green:#3fb577;
+  --fg:#f2e8d5;--accent:#e6d5b8;--on-accent:#0a0a09;--band:#13110e;--band-fg:#e6d5b8;--band-muted:#a69c88;
+  --d-bg:#141311;--d-bg2:#0e0d0c;--d-bg3:#0a0a09;--d-field:#1d1b17;--d-line:#3a362d;--d-text:#eee3cd;--d-muted:#958e7d;--d-sel:#262219;
+  color-scheme:dark}
+/* Parchment, the page's original cream look */
+:root.parch{--cream:#fffbef;--ink:#111112;--muted:#6d675a;--line:#e7dfc8;--card:#fff;--gold:#e0b04a;
   --fg:#111112;--accent:#111112;--on-accent:#fffbef;--band:#111112;--band-fg:#fffbef;--band-muted:#b9b3a5;
-  --d-bg:#2a2a2d;--d-bg2:#222225;--d-bg3:#18181a;--d-field:#363639;--d-line:#3a3a3e;--d-text:#e5e1d6;--d-muted:#98948a}
+  --d-bg:#2a2a2d;--d-bg2:#222225;--d-bg3:#18181a;--d-field:#363639;--d-line:#3a3a3e;--d-text:#e5e1d6;--d-muted:#98948a;--d-sel:#2f2f33;
+  color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Bree Serif',Georgia,serif;background:var(--cream);color:var(--fg);line-height:1.45;-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
@@ -87,6 +94,8 @@ footer{border-top:2px solid var(--line);padding:32px 0 48px;color:var(--muted);f
 .is18{background:#271c17 !important;color:#f09a5a !important;border-color:#271c17 !important}
 .is20{background:#1d1a17 !important;color:#ecd5b6 !important;border-color:#1d1a17 !important}
 .is21{background:#f6f0e4 !important;color:#6f5233 !important}
+.is22{background:#050504 !important;color:#e6d5b8 !important;border-color:#3a352b !important}
+.goal{border:1px solid var(--line)}
 .is19{margin-top:24px !important;border:none !important;justify-content:center !important}
 
 /* theme preview: the swatches in "Eleven themes" restyle this page (landing.js sets the variables) */

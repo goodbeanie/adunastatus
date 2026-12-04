@@ -1,0 +1,89 @@
+/* Angled feature boards. Each board is a small mock of a real Aduna screen, drawn with the page's theme variables so a theme pick restyles them.
+   boards.js only sets --mx / --my (-1..1, eased) on #boards from the mouse position; everything else is CSS. */
+.boards-sec{padding:24px 0 80px;overflow-x:clip}
+.boards-sec .sub{margin-bottom:0}
+
+.stage{position:relative;height:640px;margin-top:44px;perspective:1500px;--mx:0;--my:0}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;
+  transform:rotateY(calc(var(--mx)*3deg)) rotateX(calc(var(--my)*-2.5deg))}
+
+.board{position:absolute;left:var(--l);top:var(--t);width:var(--w);
+  --d:1;--z:0;--rx:6deg;--ry:0deg;--rz:0deg;
+  transform:translate3d(calc(var(--mx)*var(--d)*10px),calc(var(--my)*var(--d)*8px),calc(var(--z)*1px)) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+  will-change:transform;backface-visibility:hidden;
+  padding:16px 16px 18px;border-radius:18px;background:var(--d-bg);color:var(--d-text);
+  border:1px solid var(--d-line);font-size:15px;line-height:1.4;
+  box-shadow:0 26px 50px -26px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05)}
+.board::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.06),rgba(255,255,255,0) 38%)}
+
+/* where each board sits and how it leans */
+.b-chat  {--l:0%;   --t:40px; --w:32%;--ry:16deg; --rz:-3deg;--d:.8; --z:0}
+.b-voice {--l:34%;  --t:0px;  --w:29%;--ry:4deg;  --rz:2deg; --d:1.4;--z:60}
+.b-theme {--l:68%;  --t:30px; --w:31%;--ry:-16deg;--rz:-2deg;--d:1;  --z:20}
+.b-server{--l:10%;  --t:350px;--w:30%;--ry:12deg; --rz:2deg; --d:1.2;--z:40}
+.b-dm    {--l:48%;  --t:330px;--w:36%;--ry:-12deg;--rz:-1.5deg;--d:.7;--z:10}
+
+/* board header */
+.b-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:13px;color:var(--d-muted);letter-spacing:.02em}
+.b-head b{font-weight:400;font-size:16px;color:var(--d-text);letter-spacing:0}
+.b-head svg{flex:none}
+
+/* avatars and chat */
+.av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;line-height:1;background:var(--d-field);color:var(--accent);border:1px solid var(--d-line)}
+.msg{display:flex;gap:10px;margin:12px 0}
+.msg p{font-size:14.5px;line-height:1.35}
+.msg .n{color:var(--accent);margin-right:6px}
+.msg .t{color:var(--d-muted);font-size:12px}
+.reply{border-left:2px solid var(--accent);padding-left:8px;margin-bottom:4px;color:var(--d-muted);font-size:13px}
+.ment{padding:0 4px;border-radius:4px;background:var(--d-sel);color:var(--accent)}
+.chip{display:inline-block;margin-top:6px;padding:1px 10px;border-radius:99px;background:var(--d-field);border:1px solid var(--d-line);font-size:12.5px}
+.typing{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12.5px;color:var(--d-muted)}
+.typing i{display:inline-block;width:5px;height:5px;margin-right:3px;border-radius:50%;background:var(--d-muted);animation:bdot 1.2s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bdot{0%,70%,100%{opacity:.3}35%{opacity:1}}
+
+/* voice */
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vtile{position:relative;aspect-ratio:16/10;display:grid;place-items:center;border-radius:12px;background:var(--d-bg3);border:1px solid var(--d-line)}
+.vtile .av{width:40px;height:40px;font-size:15px}
+.vtile .nm{position:absolute;left:9px;bottom:6px;font-size:12px;color:var(--d-muted)}
+.vtile.live{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{padding:4px 12px;border-radius:99px;border:1px solid var(--d-line);background:var(--d-field);font-size:12.5px}
+.pill.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* themes */
+.dots2{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
+.dot{position:relative;display:block;width:28px;height:28px;border-radius:50%;border:2px solid var(--d-line)}
+.dot::after{content:"";position:absolute;inset:7px;border-radius:50%;background:currentColor}
+.mini{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--d-bg3);border:1px solid var(--d-line);font-size:12.5px;color:var(--d-muted)}
+.mini .sq{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--d-line)}
+.mini .arr{color:var(--d-muted)}
+.mini .res{margin-left:auto;padding:4px 12px;border-radius:99px;background:var(--accent);color:var(--on-accent)}
+
+/* servers and channels */
+.cat{margin:12px 8px 4px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--d-muted)}
+.cat:first-of-type{margin-top:0}
+.ch{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:8px;font-size:14.5px;color:var(--d-muted)}
+.ch.on{background:var(--d-sel);color:var(--d-text)}
+.badge{min-width:20px;padding:0 7px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:11.5px;line-height:19px;text-align:center}
+
+/* encrypted DM */
+.bub{max-width:88%;margin:8px 0;padding:10px 12px;border-radius:14px 14px 14px 4px;background:var(--d-field);font-size:14.5px;line-height:1.35}
+.bub.me{margin-left:auto;border-radius:14px 14px 4px 14px;background:var(--accent);color:var(--on-accent)}
+.safe{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--d-bg3);border:1px solid var(--d-line);font-size:12px;color:var(--d-muted)}
+.safe code{display:block;margin-top:4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;letter-spacing:.06em;color:var(--accent)}
+
+/* smaller screens: the fan becomes a grid of gently tilted boards */
+@media(max-width:1000px){
+  .stage{height:auto;perspective:1200px}
+  .scene{position:relative;inset:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px}
+  .board{position:relative;left:auto;top:auto;width:auto;--z:0;--ry:0deg;--rx:3deg}
+  .b-chat{--rz:-1.5deg}.b-voice{--rz:1.2deg}.b-theme{--rz:1deg}.b-server{--rz:-1deg}.b-dm{--rz:1.5deg;grid-column:1/-1}
+}
+@media(max-width:640px){
+  .scene{grid-template-columns:minmax(0,1fr)}
+  .b-dm{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.7}}
